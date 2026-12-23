@@ -1,5 +1,3 @@
-"use client";
-import { useTheme } from "../hooks/useTheme";
 import { Navigation } from "../components/Navigation";
 import { Hero } from "../components/Hero";
 import { About } from "../components/About";
@@ -10,11 +8,9 @@ import { Contact } from "../components/Contact";
 import { Footer } from "../components/Footer";
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
-
   return (
-    <div className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] transition-colors duration-300">
-      <Navigation theme={theme} toggleTheme={toggleTheme} />
+    <div id="top" className="bg-[var(--stage)] text-[var(--color-ink)]">
+      <Navigation />
       <main>
         <Hero />
         <About />

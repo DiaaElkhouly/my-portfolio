@@ -1,47 +1,103 @@
 "use client";
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Atom,
+  Triangle,
+  Braces,
+  FileCode2,
+  Wind,
+  Globe,
+  Paintbrush,
+  Hexagon,
+  Flame,
+  Share2,
+  Network,
+  Database,
+  Layers3,
+  Leaf,
+  Table2,
+  Cloud,
+  GitBranch,
+  RefreshCw,
+  TerminalSquare,
+  PenTool,
+  LayoutTemplate,
+  Server,
+  Boxes,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { iconChipBase, segBtn } from "./ui";
+import { cn } from "../utils/cn";
 
 type Category = "all" | "frontend" | "backend" | "database" | "tools";
+type TechCategory = Exclude<Category, "all">;
 
 interface Tech {
   name: string;
-  category: Category;
+  category: TechCategory;
+  note: string;
+  icon: LucideIcon;
   color: string;
-  icon: string;
 }
 
+const iconPalette: Record<string, { color: string; borderColor: string; backgroundColor: string }> = {
+  "Next.js": { color: "#fafafa", borderColor: "rgba(250,250,250,.45)", backgroundColor: "rgba(250,250,250,.08)" },
+  React: { color: "#67e8f9", borderColor: "rgba(103,232,249,.45)", backgroundColor: "rgba(103,232,249,.12)" },
+  TypeScript: { color: "#60a5fa", borderColor: "rgba(96,165,250,.45)", backgroundColor: "rgba(96,165,250,.12)" },
+  JavaScript: { color: "#facc15", borderColor: "rgba(250,204,21,.45)", backgroundColor: "rgba(250,204,21,.12)" },
+  "Tailwind CSS": { color: "#22d3ee", borderColor: "rgba(34,211,238,.45)", backgroundColor: "rgba(34,211,238,.12)" },
+  HTML5: { color: "#fb923c", borderColor: "rgba(251,146,60,.45)", backgroundColor: "rgba(251,146,60,.12)" },
+  CSS3: { color: "#60a5fa", borderColor: "rgba(96,165,250,.45)", backgroundColor: "rgba(96,165,250,.12)" },
+  "Node.js": { color: "#86efac", borderColor: "rgba(134,239,172,.45)", backgroundColor: "rgba(134,239,172,.12)" },
+  Laravel: { color: "#fb7185", borderColor: "rgba(251,113,133,.45)", backgroundColor: "rgba(251,113,133,.12)" },
+  GraphQL: { color: "#f472b6", borderColor: "rgba(244,114,182,.45)", backgroundColor: "rgba(244,114,182,.12)" },
+  "REST APIs": { color: "#5eead4", borderColor: "rgba(94,234,212,.45)", backgroundColor: "rgba(94,234,212,.12)" },
+  PostgreSQL: { color: "#93c5fd", borderColor: "rgba(147,197,253,.45)", backgroundColor: "rgba(147,197,253,.12)" },
+  Prisma: { color: "#c4b5fd", borderColor: "rgba(196,181,253,.45)", backgroundColor: "rgba(196,181,253,.12)" },
+  MongoDB: { color: "#4ade80", borderColor: "rgba(74,222,128,.45)", backgroundColor: "rgba(74,222,128,.12)" },
+  MySQL: { color: "#fdba74", borderColor: "rgba(253,186,116,.45)", backgroundColor: "rgba(253,186,116,.12)" },
+  AWS: { color: "#ff9900", borderColor: "rgba(255,153,0,.45)", backgroundColor: "rgba(255,153,0,.12)" },
+  Git: { color: "#f05133", borderColor: "rgba(240,81,51,.45)", backgroundColor: "rgba(240,81,51,.12)" },
+  "CI/CD": { color: "#2dd4bf", borderColor: "rgba(45,212,191,.45)", backgroundColor: "rgba(45,212,191,.12)" },
+  Linux: { color: "#facc15", borderColor: "rgba(250,204,21,.45)", backgroundColor: "rgba(250,204,21,.12)" },
+  Figma: { color: "#a855f7", borderColor: "rgba(168,85,247,.45)", backgroundColor: "rgba(168,85,247,.12)" },
+};
+
 const technologies: Tech[] = [
-  { name: "React", category: "frontend", color: "#61DAFB", icon: "⚛" },
-  { name: "Next.js", category: "frontend", color: "#717785", icon: "▲" },
-  { name: "TypeScript", category: "frontend", color: "#3178C6", icon: "TS" },
-  { name: "JavaScript", category: "frontend", color: "#F7DF1E", icon: "JS" },
-  { name: "Tailwind CSS", category: "frontend", color: "#06B6D4", icon: "🎨" },
-  { name: "HTML5", category: "frontend", color: "#E34F26", icon: "🌐" },
-  { name: "CSS3", category: "frontend", color: "#1572B6", icon: "🎭" },
-  { name: "Node.js", category: "backend", color: "#339933", icon: "🟢" },
-  { name: "Laravel", category: "backend", color: "#FF2D20", icon: "L" },
-  { name: "GraphQL", category: "backend", color: "#E10098", icon: "◈" },
-  { name: "REST APIs", category: "backend", color: "#FF6C37", icon: "🔗" },
-  { name: "PostgreSQL", category: "database", color: "#4169E1", icon: "🐘" },
-  { name: "Prisma", category: "database", color: "#2D3748", icon: "◆" },
-  { name: "MongoDB", category: "database", color: "#47A248", icon: "🍃" },
-  { name: "MySQL", category: "database", color: "#4479A1", icon: "🐬" },
-  { name: "AWS", category: "tools", color: "#FF9900", icon: "☁" },
-  { name: "Git", category: "tools", color: "#F05032", icon: "🔀" },
-  { name: "CI/CD", category: "tools", color: "#FC6D26", icon: "🔄" },
-  { name: "Linux", category: "tools", color: "#FCC624", icon: "🐧" },
-  { name: "Figma", category: "tools", color: "#F24E1E", icon: "🎯" },
+  { name: "Next.js", category: "frontend", note: "App Router", icon: Triangle, color: "tech-next" },
+  { name: "React", category: "frontend", note: "UI", icon: Atom, color: "tech-react" },
+  { name: "TypeScript", category: "frontend", note: "Typed JS", icon: Braces, color: "tech-typescript" },
+  { name: "JavaScript", category: "frontend", note: "ES2023", icon: FileCode2, color: "tech-javascript" },
+  { name: "Tailwind CSS", category: "frontend", note: "Styling", icon: Wind, color: "tech-tailwind" },
+  { name: "HTML5", category: "frontend", note: "Structure", icon: Globe, color: "tech-html" },
+  { name: "CSS3", category: "frontend", note: "Layout", icon: Paintbrush, color: "tech-css" },
+  { name: "Node.js", category: "backend", note: "Runtime", icon: Hexagon, color: "tech-node" },
+  { name: "Laravel", category: "backend", note: "PHP", icon: Flame, color: "tech-laravel" },
+  { name: "GraphQL", category: "backend", note: "Query API", icon: Share2, color: "tech-graphql" },
+  { name: "REST APIs", category: "backend", note: "HTTP", icon: Network, color: "tech-rest" },
+  { name: "PostgreSQL", category: "database", note: "Relational", icon: Database, color: "tech-postgresql" },
+  { name: "Prisma", category: "database", note: "ORM", icon: Layers3, color: "tech-prisma" },
+  { name: "MongoDB", category: "database", note: "Document", icon: Leaf, color: "tech-mongodb" },
+  { name: "MySQL", category: "database", note: "Relational", icon: Table2, color: "tech-mysql" },
+  { name: "AWS", category: "tools", note: "Cloud", icon: Cloud, color: "tech-aws" },
+  { name: "Git", category: "tools", note: "Versioning", icon: GitBranch, color: "tech-git" },
+  { name: "CI/CD", category: "tools", note: "Delivery", icon: RefreshCw, color: "tech-cicd" },
+  { name: "Linux", category: "tools", note: "Server", icon: TerminalSquare, color: "tech-linux" },
+  { name: "Figma", category: "tools", note: "Design", icon: PenTool, color: "tech-figma" },
 ];
 
-const categories: { key: Category; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "frontend", label: "Frontend" },
-  { key: "backend", label: "Backend" },
-  { key: "database", label: "Databases" },
-  { key: "tools", label: "Tools & DevOps" },
+const categories: { key: Category; label: string; icon: LucideIcon }[] = [
+  { key: "all", label: "All", icon: Boxes },
+  { key: "frontend", label: "Frontend", icon: LayoutTemplate },
+  { key: "backend", label: "Backend", icon: Server },
+  { key: "database", label: "Databases", icon: Database },
+  { key: "tools", label: "Tools & DevOps", icon: Wrench },
 ];
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function TechStack() {
   const [activeCategory, setActiveCategory] = useState<Category>("all");
@@ -52,32 +108,33 @@ export function TechStack() {
       : technologies.filter((t) => t.category === activeCategory);
 
   return (
-    <section id="tech" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="tech" className="relative py-section">
+      <div className="shell">
         <SectionHeading
+          index="02"
           label="Tech Stack"
           title="Tools & technologies"
           description="The stack I reach for when building products end to end."
+          icon={Boxes}
+          tone="cyan"
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="mb-10 flex flex-wrap gap-2"
+          transition={{ duration: 0.6, ease }}
+          className="scrollbar-hide -mx-2 mb-12 flex flex-nowrap gap-1 overflow-x-auto px-2 pb-1 sm:px-0"
         >
           {categories.map((cat) => (
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key)}
               aria-pressed={activeCategory === cat.key}
-              className={`rounded-lg border px-4 py-2 text-sm font-mono transition-colors ${
-                activeCategory === cat.key
-                  ? "border-accent-cyan/30 bg-accent-cyan/10 font-medium text-accent-cyan"
-                  : "border-border text-text-secondary hover:border-border-hover hover:text-text-primary"
-              }`}
+              data-active={activeCategory === cat.key}
+              className={cn(segBtn, "shrink-0 gap-2")}
             >
+              <cat.icon size={14} strokeWidth={1.7} aria-hidden="true" />
               {cat.label}
             </button>
           ))}
@@ -85,31 +142,39 @@ export function TechStack() {
 
         <motion.ul
           layout
-          className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+          className="grid grid-cols-2 gap-px overflow-hidden bg-hairline lg:grid-cols-4"
         >
-          {filtered.map((tech, i) => (
-            <motion.li
-              key={tech.name}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25, delay: i * 0.03 }}
-              className="group relative rounded-xl border border-border bg-bg-card p-4 text-center transition-colors hover:border-accent-cyan/20"
-              title={tech.name}
-            >
-              <div className="mb-2 text-2xl" aria-hidden="true">
-                {tech.icon}
-              </div>
-              <div className="text-sm font-medium text-text-primary">
-                {tech.name}
-              </div>
-              <span
-                aria-hidden
-                className="absolute right-2 top-2 h-2 w-2 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                style={{ backgroundColor: tech.color }}
-              />
-            </motion.li>
-          ))}
+          <AnimatePresence mode="popLayout">
+            {filtered.map((tech, i) => (
+              <motion.li
+                key={tech.name}
+                layout
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.45, delay: i * 0.015, ease }}
+                className="group flex items-center gap-3.5 bg-stage px-5 py-5 transition-colors duration-300 hover:bg-stage-soft"
+              >
+                <span
+                  className={cn(
+                    iconChipBase,
+                    "opacity-80 transition-opacity duration-300 group-hover:opacity-100",
+                  )}
+                  style={iconPalette[tech.name]}
+                >
+                  <tech.icon size={16} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-[15.5px] font-medium tracking-[-0.01em] text-ink">
+                    {tech.name}
+                  </span>
+                  <span className="text-[11px] tracking-[0.1em] uppercase text-strip">
+                    {tech.note}
+                  </span>
+                </span>
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </motion.ul>
       </div>
     </section>

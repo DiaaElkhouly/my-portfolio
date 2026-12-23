@@ -5,16 +5,7 @@ import { useState, useEffect, useCallback } from "react";
 type Theme = "dark" | "light";
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("theme") as Theme;
-      if (saved) return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-    return "dark";
-  });
+  const [theme, setTheme] = useState<Theme>(() => "dark");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -25,7 +16,7 @@ export function useTheme() {
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0a0a0f" : "#fafafa");
+      ?.setAttribute("content", theme === "dark" ? "#050505" : "#fafafa");
     localStorage.setItem("theme", theme);
   }, [theme]);
 

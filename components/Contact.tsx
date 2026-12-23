@@ -2,38 +2,72 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Mail,
-  Send,
-  CheckCircle2,
   ArrowUpRight,
-  MapPin,
+  CircleCheck,
   Clock,
-  Code2,
-  Briefcase,
+  Mail,
+  MapPin,
   MessageCircle,
+  Send,
 } from "lucide-react";
+import { GithubMark, LinkedinMark, WhatsAppMark } from "./BrandIcons";
 import { SectionHeading } from "./SectionHeading";
+import { iconChipBase, pillLine, pillSolid, toneClass, type Tone } from "./ui";
+import { cn } from "../utils/cn";
 
-const quickLinks = [
+const ease = [0.22, 1, 0.36, 1] as const;
+
+const quickLinks: {
+  label: string;
+  url: string;
+  Icon: typeof GithubMark;
+  tone: Tone;
+}[] = [
   {
     label: "GitHub",
     url: "https://github.com/DiaaElkhouly",
-    color: "var(--color-accent-cyan)",
-    icon: Code2,
+    Icon: GithubMark,
+    tone: "neutral",
   },
   {
     label: "LinkedIn",
     url: "https://www.linkedin.com/in/diaa-elkhouly-42abb4339/",
-    color: "var(--color-accent-blue)",
-    icon: Briefcase,
+    Icon: LinkedinMark,
+    tone: "cyan",
   },
   {
     label: "WhatsApp",
     url: "https://wa.me/201201449924",
-    color: "var(--color-accent-emerald)",
-    icon: MessageCircle,
+    Icon: WhatsAppMark,
+    tone: "accent",
   },
 ];
+
+const details: {
+  label: string;
+  value: string;
+  Icon: typeof Mail;
+  tone: Tone;
+  href?: string;
+}[] = [
+  {
+    label: "Email",
+    value: "diaaelkhouly8@gmail.com",
+    Icon: Mail,
+    tone: "accent",
+    href: "mailto:diaaelkhouly8@gmail.com",
+  },
+  { label: "Location", value: "Egypt", Icon: MapPin, tone: "cyan" },
+  {
+    label: "Availability",
+    value: "Open to full-time & consulting",
+    Icon: Clock,
+    tone: "data",
+  },
+];
+
+const fieldClass =
+  "w-full border-0 border-b border-hairline bg-transparent px-0 py-3.5 text-[15px] text-ink placeholder:text-strip transition-colors duration-300 focus:border-accent focus:outline-none";
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -53,179 +87,169 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[var(--color-accent-purple)]/5 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <section id="contact" className="relative py-section">
+      <div className="shell">
         <SectionHeading
+          index="05"
           label="Contact"
           title="Let's build something great"
           description="Have a project in mind or want to discuss architecture? I'm always open to interesting conversations."
+          icon={MessageCircle}
+          tone="accent"
         />
 
-        <div className="grid lg:grid-cols-5 gap-8">
-          {/* Contact Info */}
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Details + social */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-2 space-y-6"
+            transition={{ duration: 0.8, ease }}
+            className="lg:col-span-5"
           >
-            <div className="p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
-              <h3 className="font-semibold mb-4">Contact Info</h3>
-              <div className="space-y-4">
-                <a
-                  href="mailto:diaaelkhouly8@gmail.com"
-                  className="flex items-center gap-3 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent-cyan)] transition-colors group"
+            <dl className="space-y-0">
+              {details.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-4 border-t border-hairline py-5"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-accent-cyan)]/10 flex items-center justify-center group-hover:bg-[var(--color-accent-cyan)]/20 transition-colors">
-                    <Mail className="w-4 h-4 text-[var(--color-accent-cyan)]" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-mono text-[var(--color-text-muted)] mb-0.5">
-                      Email
-                    </div>
-                    <div>diaaelkhouly8@gmail.com</div>
-                  </div>
-                </a>
-                <div className="flex items-center gap-3 text-sm text-[var(--color-text-secondary)]">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-accent-purple)]/10 flex items-center justify-center">
-                    <MapPin className="w-4 h-4 text-[var(--color-accent-purple)]" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-mono text-[var(--color-text-muted)] mb-0.5">
-                      Location
-                    </div>
-                    <div>EGYPT</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-[var(--color-text-secondary)]">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-accent-emerald)]/10 flex items-center justify-center">
-                    <Clock className="w-4 h-4 text-[var(--color-accent-emerald)]" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-mono text-[var(--color-text-muted)] mb-0.5">
-                      Availability
-                    </div>
-                    <div>Open to full-time & consulting</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
-              <h3 className="font-semibold mb-4">Quick Links</h3>
-              <div className="space-y-2">
-                {quickLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-hover)] transition-colors group"
-                  >
-                    <span className="flex items-center gap-3 text-sm text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
-                      <span
-                        className="w-8 h-8 rounded-lg flex items-center justify-center border border-[var(--color-border)] group-hover:border-current/20 transition-colors"
-                        style={{
-                          color: link.color,
-                          backgroundColor: `color-mix(in srgb, ${link.color} 10%, transparent)`,
-                        }}
-                      >
-                        <link.icon className="w-4 h-4" />
-                      </span>
-                      {link.label}
+                  <span className={cn(iconChipBase, toneClass[item.tone])}>
+                    <item.Icon size={16} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="eyebrow">{item.label}</span>
+                    <span className="truncate text-[15px] text-ink">
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="transition-opacity hover:opacity-70"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        item.value
+                      )}
                     </span>
-                    <ArrowUpRight
-                      className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={{ color: link.color }}
-                    />
-                  </a>
-                ))}
-              </div>
+                  </span>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              {quickLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(pillLine, "gap-2.5")}
+                >
+                  <span className={cn(toneClass[link.tone], "border-0 bg-transparent")}>
+                    <link.Icon size={15} />
+                  </span>
+                  {link.label}
+                  <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-3"
+            transition={{ duration: 0.8, delay: 0.08, ease }}
+            className="lg:col-span-7"
           >
-            <div className="p-6 md:p-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+            <div className="rounded-[20px] border border-hairline bg-wash p-6 md:p-9">
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center py-16 text-center"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex min-h-[320px] flex-col items-start justify-center"
                 >
-                  <CheckCircle2 className="w-12 h-12 text-[var(--color-accent-emerald)] mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">Message sent!</h3>
-                  <p className="text-sm text-[var(--color-text-secondary)]">
+                  <span
+                    className={cn(
+                      iconChipBase,
+                      "tone-accent mb-5 size-11 rounded-[13px] [&>svg]:size-5",
+                    )}
+                  >
+                    <CircleCheck size={20} strokeWidth={1.7} />
+                  </span>
+                  <p className="eyebrow mb-4">Sent</p>
+                  <h3 className="text-[clamp(24px,2.4vw,32px)] font-normal tracking-[-0.015em] text-ink">
+                    Message sent.
+                  </h3>
+                  <p className="mt-3 max-w-[40ch] text-[15px] leading-[1.6] text-muted">
                     Thanks for reaching out. I&apos;ll get back to you within 24
                     hours.
                   </p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-7">
+                  <p className="eyebrow">Project enquiry</p>
+                  <div className="grid gap-7 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-mono text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
+                      <label
+                        htmlFor="contact-name"
+                        className="eyebrow mb-1 block"
+                      >
                         Name
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-primary)] text-sm placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent-cyan)]/50 focus:ring-1 focus:ring-[var(--color-accent-cyan)]/20 transition-all"
+                        className={fieldClass}
                         placeholder="John Doe"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
+                      <label
+                        htmlFor="contact-email"
+                        className="eyebrow mb-1 block"
+                      >
                         Email
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-primary)] text-sm placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent-cyan)]/50 focus:ring-1 focus:ring-[var(--color-accent-cyan)]/20 transition-all"
+                        className={fieldClass}
                         placeholder="john@company.com"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-mono text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
+                    <label
+                      htmlFor="contact-message"
+                      className="eyebrow mb-1 block"
+                    >
                       Message
                     </label>
                     <textarea
+                      id="contact-message"
                       required
-                      rows={5}
+                      rows={4}
                       value={formData.message}
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-primary)] text-sm placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent-cyan)]/50 focus:ring-1 focus:ring-[var(--color-accent-cyan)]/20 transition-all resize-none"
+                      className={`${fieldClass} resize-none`}
                       placeholder="Tell me about your project, timeline, and goals..."
                     />
                   </div>
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-[var(--color-accent-cyan)] to-[var(--color-accent-blue)] text-[var(--color-bg-primary)] font-semibold text-sm hover:opacity-90 transition-opacity glow-cyan"
-                  >
-                    <Send className="w-4 h-4" />
+                  <button type="submit" className={pillSolid}>
+                    <Send size={15} strokeWidth={1.9} aria-hidden="true" />
                     Send Message
                   </button>
                 </form>

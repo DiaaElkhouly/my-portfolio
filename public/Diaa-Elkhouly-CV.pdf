@@ -1,0 +1,121 @@
+%PDF-1.4
+1 0 obj
+<< /Title (Diaa Elkhouly - Full-Stack Web Developer CV) /Author (Diaa Elkhouly) >>
+endobj
+2 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 6 0 R /F2 7 0 R >> >> /Contents 5 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R] >>
+endobj
+5 0 obj
+<< /Length 6723 >>
+stream
+BT /F2 26 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 799.89 Tm (DIAA ELKHOULY) Tj ET
+BT /F2 10.5 Tf 0.28 0.28 0.28 rg 1 0 0 1 42.00 767.89 Tm (FULL-STACK WEB DEVELOPER) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 748.89 Tm (+20 120 144 9924  |  Egypt  |  diaaelkhouly8@gmail.com) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 735.89 Tm (LinkedIn: linkedin.com/in/diaa-elkhouly-42abb4339) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 722.89 Tm (GitHub: github.com/DiaaElkhouly) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 709.89 Tm (Portfolio: diaaelkhouly.vercel.app) Tj ET
+0.24 0.24 0.24 RG 1.1 w 42 693.89 m 553.28 693.89 l S
+BT /F2 9.2 Tf 0.18 0.18 0.18 rg 1 0 0 1 42.00 671.89 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.42 0.42 0.42 RG 0.8 w 42 663.89 m 553.28 663.89 l S
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 650.89 Tm (Full-Stack Web Developer with 3 years of hands-on experience building responsive, maintainable, and user-focused) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 638.89 Tm (web applications. Strong experience in React, Next.js, TypeScript, Node.js, REST APIs, PostgreSQL, and Prisma,) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 626.89 Tm (with additional work in ERP workflows, e-commerce, role-based access control, and brand platforms. Experienced) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 614.89 Tm (in taking products from requirements and system design through implementation, testing, deployment, and) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 602.89 Tm (maintenance.) Tj ET
+BT /F2 9.2 Tf 0.18 0.18 0.18 rg 1 0 0 1 42.00 577.89 Tm (CORE SKILLS) Tj ET
+0.42 0.42 0.42 RG 0.8 w 42 569.89 m 553.28 569.89 l S
+BT /F2 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 556.89 Tm (Frontend) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 114.00 556.89 Tm (React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS) Tj ET
+BT /F2 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 545.39 Tm (Backend) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 114.00 545.39 Tm (Node.js, Laravel, REST APIs, GraphQL) Tj ET
+BT /F2 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 533.89 Tm (Databases) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 114.00 533.89 Tm (PostgreSQL, Prisma, MongoDB, MySQL) Tj ET
+BT /F2 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 522.39 Tm (Architecture) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 114.00 522.39 Tm (Role-Based Access Control, API Design, Responsive UI, System Integration) Tj ET
+BT /F2 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 510.89 Tm (Tools) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 114.00 510.89 Tm (Git, GitHub, CI/CD, AWS, Linux, Vercel, Figma) Tj ET
+BT /F2 9.2 Tf 0.18 0.18 0.18 rg 1 0 0 1 42.00 486.39 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+0.42 0.42 0.42 RG 0.8 w 42 478.39 m 553.28 478.39 l S
+BT /F2 10.2 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 465.39 Tm (Full-Stack Web Developer) Tj ET
+BT /F1 8.8 Tf 0.38 0.38 0.38 rg 1 0 0 1 330.00 465.39 Tm (Independent Project Work  |  3 Years) Tj ET
+BT /F1 8.8 Tf 0.28 0.28 0.28 rg 1 0 0 1 44.00 451.39 Tm () Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 451.39 Tm (Delivered responsive React and Next.js applications for business, manufacturing, healthcare, and brand) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 439.89 Tm (use cases.) Tj ET
+BT /F1 8.8 Tf 0.28 0.28 0.28 rg 1 0 0 1 44.00 428.39 Tm () Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 428.39 Tm (Designed database-backed workflows, reusable components, dashboard interfaces, and role-based) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 416.89 Tm (permission systems.) Tj ET
+BT /F1 8.8 Tf 0.28 0.28 0.28 rg 1 0 0 1 44.00 405.39 Tm () Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 405.39 Tm (Built and deployed production-ready projects on Vercel and GitHub Pages, with attention to) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 393.89 Tm (accessibility, maintainability, and performance.) Tj ET
+BT /F1 8.8 Tf 0.28 0.28 0.28 rg 1 0 0 1 44.00 382.39 Tm () Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 382.39 Tm (Collaborated through Git and GitHub, reviewed requirements, estimated implementation work, and shipped) Tj ET
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 56.00 370.89 Tm (complete features.) Tj ET
+BT /F2 9.2 Tf 0.18 0.18 0.18 rg 1 0 0 1 42.00 345.39 Tm (SELECTED PROJECTS) Tj ET
+0.42 0.42 0.42 RG 0.8 w 42 337.39 m 553.28 337.39 l S
+BT /F2 9.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 324.39 Tm (IMS Manufacturing ERP) Tj ET
+BT /F1 8.5 Tf 0.38 0.38 0.38 rg 1 0 0 1 437.28 324.39 Tm (Full-Stack Developer) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 311.89 Tm (Built an integrated manufacturing ERP for inventory, warehouses, BOM, MRP, production, purchasing, sales,) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 300.39 Tm (reporting, and role-based access control.) Tj ET
+BT /F1 8.1 Tf 0.34 0.34 0.34 rg 1 0 0 1 42.00 288.89 Tm (Technologies: Next.js 15, React 19, TypeScript, Prisma, PostgreSQL, NextAuth.js) Tj ET
+BT /F2 9.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 273.89 Tm (Dr. Mohamed Awad Pharmacy) Tj ET
+BT /F1 8.5 Tf 0.38 0.38 0.38 rg 1 0 0 1 437.28 273.89 Tm (Full-Stack Developer) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 261.39 Tm (Developed an Arabic e-commerce storefront with 22 products across 8 categories, pricing and stock states,) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 249.89 Tm (shopping cart, checkout, and admin entry.) Tj ET
+BT /F1 8.1 Tf 0.34 0.34 0.34 rg 1 0 0 1 42.00 238.39 Tm (Technologies: Next.js 16, React 19, JavaScript, Tailwind CSS 4) Tj ET
+BT /F2 9.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 223.39 Tm (Cadenza and NEFER) Tj ET
+BT /F1 8.5 Tf 0.38 0.38 0.38 rg 1 0 0 1 437.28 223.39 Tm (Frontend Developer) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 210.89 Tm (Created multi-page premium product-brand experiences with collection navigation, product details, team, contact,) Tj ET
+BT /F1 8.7 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 199.39 Tm (and brand-story sections.) Tj ET
+BT /F1 8.1 Tf 0.34 0.34 0.34 rg 1 0 0 1 42.00 187.89 Tm (Technologies: React 19, Vite 7, React Router 7, Material UI, Framer Motion) Tj ET
+BT /F2 9.2 Tf 0.18 0.18 0.18 rg 1 0 0 1 42.00 162.89 Tm (LANGUAGES) Tj ET
+0.42 0.42 0.42 RG 0.8 w 42 154.89 m 553.28 154.89 l S
+BT /F1 8.8 Tf 0.12 0.12 0.12 rg 1 0 0 1 42.00 141.89 Tm (Arabic: Native  |  English: B1  |  French: A2) Tj ET
+BT /F2 9.2 Tf 0.18 0.18 0.18 rg 1 0 0 1 42.00 115.89 Tm (EDUCATION) Tj ET
+0.42 0.42 0.42 RG 0.8 w 42 107.88999999999999 m 553.28 107.88999999999999 l S
+BT /F1 8.8 Tf 0.38 0.38 0.38 rg 1 0 0 1 42.00 94.89 Tm (Education details available upon request) Tj ET
+BT /F1 7.8 Tf 0.42 0.42 0.42 rg 1 0 0 1 42.00 50.00 Tm (References and portfolio links available upon request) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 744 250 756] /Border [0 0 0] /A << /S /URI /URI (mailto:diaaelkhouly8@gmail.com) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 731 300 743] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/diaa-elkhouly-42abb4339) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 718 245 730] /Border [0 0 0] /A << /S /URI /URI (https://github.com/DiaaElkhouly) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 705 265 717] /Border [0 0 0] /A << /S /URI /URI (https://diaaelkhouly.vercel.app) >> >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000107 00000 n 
+0000000156 00000 n 
+0000000213 00000 n 
+0000000391 00000 n 
+0000007166 00000 n 
+0000007236 00000 n 
+0000007311 00000 n 
+0000007454 00000 n 
+0000007618 00000 n 
+0000007763 00000 n 
+trailer
+<< /Size 12 /Root 2 0 R >>
+startxref
+7908
+%%EOF

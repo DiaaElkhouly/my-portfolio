@@ -1,99 +1,85 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Briefcase, Calendar } from "lucide-react";
+import { Briefcase, CircleCheck, Milestone } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { experiences } from "../data/portfolio";
+import { iconChipBase, tagClass } from "./ui";
+import { cn } from "../utils/cn";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Experience() {
   return (
-    <section id="experience" className="py-24 md:py-32 relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--color-accent-cyan)]/3 rounded-full blur-[150px]" />
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <section id="experience" className="relative py-section">
+      <div className="shell">
         <SectionHeading
+          index="04"
           label="Experience"
           title="Freelance experience"
           description="Selected websites and web applications built and published independently."
+          icon={Milestone}
+          tone="tools"
         />
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-[var(--color-border)] md:-translate-x-px" />
-
+        <div>
           {experiences.map((exp, i) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative flex flex-col md:flex-row gap-8 mb-12 last:mb-0 ${
-                i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              }`}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: i * 0.06, ease }}
+              className="grid gap-8 border-t border-hairline py-10 md:grid-cols-12 md:gap-10 md:py-14"
             >
-              {/* Timeline dot */}
-              <div className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full bg-[var(--color-accent-cyan)] border-4 border-[var(--color-bg-primary)] md:-translate-x-1.5 mt-1.5 z-10" />
-
-              {/* Content */}
-              <div
-                className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${
-                  i % 2 === 0 ? "md:pr-8 md:text-right" : "md:pl-8"
-                }`}
-              >
-                <div
-                  className={`p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] hover:border-[var(--color-accent-cyan)]/20 transition-colors ${
-                    i % 2 === 0 ? "md:text-left" : ""
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <Briefcase className="w-4 h-4 text-[var(--color-accent-cyan)]" />
-                    <span className="text-sm font-semibold text-[var(--color-text-primary)]">
-                      {exp.company}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold mb-2">{exp.role}</h3>
-                  <div className="flex flex-wrap items-center gap-3 mb-4 text-xs font-mono text-[var(--color-text-muted)]">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      {exp.period}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[var(--color-text-secondary)] mb-4 leading-relaxed">
-                    {exp.description}
-                  </p>
-
-                  {/* Achievements */}
-                  <ul className="space-y-2 mb-4">
-                    {exp.achievements.map((achievement) => (
-                      <li
-                        key={achievement}
-                        className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"
-                      >
-                        <span className="w-1 h-1 rounded-full bg-[var(--color-accent-cyan)] mt-2 shrink-0" />
-                        {achievement}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {exp.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              <div className="md:col-span-4">
+                <span className={cn(iconChipBase, "tone-accent mb-5")}>
+                  <Briefcase size={16} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <p className="eyebrow mb-4">
+                  {String(i + 1).padStart(2, "0")} · {exp.period}
+                </p>
+                <h3 className="text-[clamp(24px,2.6vw,34px)] leading-[1.12] font-normal tracking-[-0.015em] text-ink">
+                  {exp.role}
+                </h3>
+                <p className="mt-2 text-[15px] text-nav">
+                  {exp.company}
+                </p>
               </div>
 
-              {/* Spacer for the other side */}
-              <div className="hidden md:block md:w-[calc(50%-2rem)]" />
+              <div className="md:col-span-8">
+                <p className="max-w-[58ch] text-[15.5px] leading-[1.65] text-muted">
+                  {exp.description}
+                </p>
+
+                <ul className="mt-8 space-y-4">
+                  {exp.achievements.map((achievement) => (
+                    <li
+                      key={achievement}
+                      className="flex items-start gap-3 text-[14.5px] leading-[1.6] text-muted"
+                    >
+                      <CircleCheck
+                        size={16}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                        className="mt-[3px] shrink-0 text-accent"
+                      />
+                      {achievement}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {exp.tech.map((t) => (
+                    <span key={t} className={tagClass}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           ))}
+          <div className="border-t border-hairline" />
         </div>
       </div>
     </section>

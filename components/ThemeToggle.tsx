@@ -1,41 +1,43 @@
-import { Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+"use client";
 
-interface ThemeToggleProps {
-  theme: "dark" | "light";
-  toggleTheme: () => void;
-}
+import { useTheme } from "./ThemeProvider";
+import { iconBtn } from "./ui";
+import { cn } from "../utils/cn";
 
-export function ThemeToggle({ theme, toggleTheme }: ThemeToggleProps) {
+/**
+ * Light/dark switch. A moon that becomes a sun: the glyph rotates and the
+ * fill/stroke swap, both driven by the `data-theme` attribute in CSS so the
+ * control can never drift out of sync with the palette.
+ */
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const { theme, toggleTheme } = useTheme();
+  const next = theme === "dark" ? "light" : "dark";
+
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="relative w-10 h-10 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-hover)] flex items-center justify-center transition-colors"
-      aria-label="Toggle theme"
+      className={cn(iconBtn, "theme-toggle", className)}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+      aria-pressed={theme === "light"}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {theme === "dark" ? (
-          <motion.div
-            key="moon"
-            initial={{ rotate: -90, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Moon className="w-4 h-4 text-[var(--color-accent-cyan)]" />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="sun"
-            initial={{ rotate: 90, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: -90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Sun className="w-4 h-4 text-[var(--color-accent-rose)]" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+        className="theme-glyph transition-[transform,color] duration-600 ease-stage light:rotate-[145deg] light:text-accent group-hover:text-accent"
+      >
+        <path
+          d="M20.4 14.6A8.6 8.6 0 1 1 9.4 3.6a7 7 0 0 0 11 11Z"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      </svg>
     </button>
   );
 }

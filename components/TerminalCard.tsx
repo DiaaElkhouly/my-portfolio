@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode } from "react";
 import { motion } from "framer-motion";
 
@@ -8,6 +10,12 @@ interface TerminalCardProps {
   delay?: number;
 }
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * The one "surface" the site allows: an unfilled panel defined by a
+ * hairline rule and a quiet mono header — no card fill, no accent dots.
+ */
 export function TerminalCard({
   children,
   title,
@@ -16,25 +24,23 @@ export function TerminalCard({
 }: TerminalCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay }}
-      className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] overflow-hidden ${className}`}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, delay, ease }}
+      className={`overflow-hidden rounded-[20px] border border-hairline bg-wash backdrop-blur-[2px] ${className}`}
     >
       {title && (
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-[var(--color-accent-rose)]" />
-            <div className="w-3 h-3 rounded-full bg-[#fbbf24]" />
-            <div className="w-3 h-3 rounded-full bg-[var(--color-accent-emerald)]" />
-          </div>
-          <span className="ml-2 text-xs font-mono text-[var(--color-text-muted)]">
-            {title}
+        <div className="flex items-center justify-between border-b border-hairline px-6 py-3.5">
+          <span className="eyebrow">{title}</span>
+          <span aria-hidden className="flex items-center gap-1.5">
+            <i className="size-1 rounded-full bg-strip opacity-60" />
+            <i className="size-1 rounded-full bg-strip opacity-60" />
+            <i className="size-1 rounded-full bg-nav" />
           </span>
         </div>
       )}
-      <div className="p-5">{children}</div>
+      <div className="p-6 md:p-7">{children}</div>
     </motion.div>
   );
 }
